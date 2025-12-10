@@ -9,7 +9,6 @@ interface User {
 interface RegisterPayload {
   email: string
   password: string
-  full_name?: string
 }
 
 export const useAuthStore = defineStore('auth', {
@@ -35,11 +34,9 @@ export const useAuthStore = defineStore('auth', {
     },
 
     async register(payload: RegisterPayload) {
-      await api.post<User>('/register', payload)
-      await this.login(payload.email, payload.password)
+      const res = await api.post<User>('/register', payload)
+      this.user = res.data
     },
-
-    
 
     async fetchUser() {
       if (!this.token) return
